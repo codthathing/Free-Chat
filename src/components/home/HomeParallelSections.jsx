@@ -5,9 +5,11 @@ import HomeMessageSection from "./HomeMessageSection.jsx";
 import {Users} from "lucide-react";
 import {useSelector} from "react-redux";
 import PropTypes from "prop-types";
+import {useNavigate} from "react-router-dom";
 
 export default function HomeParallelSections({ children, sections }) {
   const { currentTabId } = useSelector((state) => state.messageUI);
+  const navigate = useNavigate();
 
   if (sections) return null;
 
@@ -23,7 +25,7 @@ export default function HomeParallelSections({ children, sections }) {
           <HomeFilterTabs tabContainerClassName={"gap-x-2"} tablistClassName={"p-1.5 bg-background-gray text-charcoal-black gap-x-2 rounded-md"} tabClassName={"flex-none py-1.5 px-5 text-center rounded-md font-medium text-xs tracking-wider cursor-pointer capitalize"} activeTabClassName={"bg-white"} plusIconClassName={`w-6 h-6 rounded-full flex items-center justify-center cursor-pointer shrink-0`} />
         </div>
         <HomeMessageSection />
-        {currentTabId === 2 && <div className={"absolute bottom-4 right-4 cursor-pointer shadow-lg p-4 bg-periwinkle-purple rounded-full w-16 h-16 flex justify-center items-center"}><Users size={24} className={"text-white"}/></div>}
+        {currentTabId === 2 && <div onClick={() => navigate("/create-group")} className={"absolute bottom-4 right-4 cursor-pointer shadow-lg p-4 bg-periwinkle-purple rounded-full w-16 h-16 flex justify-center items-center"}><Users size={24} className={"text-white"}/></div>}
       </main>
       {children}
     </div>

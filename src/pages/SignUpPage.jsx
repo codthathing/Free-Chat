@@ -36,7 +36,7 @@ export default function SignUpPage() {
           email: "",
           password: "",
         }}
-        onSubmit={async (values, {setSubmitting, resetForm}) => await submitAction(setSubmitting, resetForm, async () => await postUser(values.username, values.email, values.password), "/sign-in", updateActionState({ status: true, type: "success", message: "Account created successfully." }))}
+        onSubmit={async (values, {setSubmitting}) => await submitAction(setSubmitting, async () => await postUser(values.username, values.email, values.password), "/sign-in", updateActionState({ status: true, type: "success", message: "Account created successfully." }))}
         validationSchema={validationSchema}
         enableReinitialize={false}
         validateOnChange={false}

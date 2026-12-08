@@ -10,7 +10,7 @@ import { useNavigate } from "react-router-dom";
 import { Lock, User } from "lucide-react";
 import {useFormSubmitAction} from "../hooks/useFormSubmitAction.js";
 import {useDispatch} from "react-redux";
-import {fetchUserWithUsername} from "../store/store.js";
+import {fetchUserWithUsername, updateActionState} from "../store/store.js";
 
 const optArray = [
   { id: 0, icon: `${google}` },
@@ -32,7 +32,7 @@ export default function SigInPage() {
       <AuthHeadText text={"Sign in Your Account"} />
       <Formik
         initialValues={{ username: "", password: "" }}
-        onSubmit={async (values, { setSubmitting, resetForm }) => await submitAction(setSubmitting, resetForm, async () =>  await fetchUserWithUsername(values.username, values.password, dispatch), "/")}
+        onSubmit={async (values, { setSubmitting }) => await submitAction(setSubmitting, async () =>  await fetchUserWithUsername(values.username, values.password, dispatch), "/", updateActionState({status: false, type: "", message: ""}))}
         validationSchema={validationSchema}
         enableReinitialize={false}
         validateOnChange={false}

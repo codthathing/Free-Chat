@@ -6,6 +6,7 @@ import { Formik } from "formik";
 import { Mail } from "lucide-react";
 import {useFormSubmitAction} from "../hooks/useFormSubmitAction.js";
 import {getUserWithEmail} from "../utils/api.js";
+import {updateActionState} from "../store/store.js";
 
 const validationSchema = Yup.object({
   email: Yup.string().email("Kindly enter correct email format.").required("Kindly enter your email."),
@@ -20,7 +21,7 @@ export default function PasswordPage() {
       <p className="text-xs md:text-base lg:text-xs text-center text-charcoal-black">We sent 6 digit code to your email address please check & enter your code</p>
       <Formik
         initialValues={{ email: "" }}
-        onSubmit={async (values, { setSubmitting, resetForm }) => await submitAction(setSubmitting, resetForm, async () => await getUserWithEmail(values.email), "/otp-verification")}
+        onSubmit={async (values, { setSubmitting }) => await submitAction(setSubmitting, async () => await getUserWithEmail(values.email), "/otp-verification", updateActionState({status: false, type: "", message: ""}))}
         validationSchema={validationSchema}
         enableReinitialize={false}
         validateOnChange={false}

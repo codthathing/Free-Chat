@@ -6,6 +6,7 @@ import { Formik } from "formik";
 import { Lock } from "lucide-react";
 import {useFormSubmitAction} from "../hooks/useFormSubmitAction.js";
 import {updateUserPassword} from "../utils/api.js";
+import {updateActionState} from "../store/store.js";
 
 const validationSchema = Yup.object({
   auth: Yup.object().shape({
@@ -33,7 +34,7 @@ export default function PasswordResetPage() {
             confirmPassword: "",
           },
         }}
-        onSubmit={async (values, { setSubmitting, resetForm }) => await submitAction(setSubmitting, resetForm, async () => await updateUserPassword(userId, values.auth.password), "/sign-in")}
+        onSubmit={async (values, { setSubmitting }) => await submitAction(setSubmitting, async () => await updateUserPassword(userId, values.auth.password), "/sign-in", updateActionState({status: true, type: "success", message: "Password reset successful!"}))}
         validationSchema={validationSchema}
         enableReinitialize={false}
         validateOnChange={false}
